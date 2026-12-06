@@ -1,4 +1,5 @@
 window.FRAGCOMPASS_QUIZ_TAGS = {
+  'cronos-the-new-dawn': { time: ['medium', 'long'], session: ['medium'], focus: ['atmosphere', 'gameplay'], mood: ['dark'], difficulty: ['medium'], social: ['single'], budget: ['medium'], platforms: ['PC', 'PS5', 'Xbox Series X/S', 'Switch 2'] },
   'remothered-red-nuns-legacy': { time: ['short'], session: ['medium'], focus: ['atmosphere'], mood: ['dark'], difficulty: ['medium'], social: ['single'], budget: ['cheap'], platforms: ['PC', 'PS5', 'Xbox Series X/S', 'Switch 2'] },
   'transport-fever-3': { time: ['endless'], session: ['medium', 'long'], focus: ['gameplay'], mood: ['cozy'], difficulty: ['medium'], social: ['single'], budget: ['medium'], platforms: ['PC', 'macOS', 'Linux', 'PS5', 'Xbox Series X/S'] },
   'tcg-card-shop-simulator': { time: ['endless'], session: ['short', 'medium', 'long'], focus: ['gameplay'], mood: ['cozy', 'fun'], difficulty: ['easy'], social: ['single'], budget: ['medium'], platforms: ['PC', 'PS5', 'PS4', 'Xbox Series X/S', 'Xbox One', 'Switch', 'Switch 2'] },
