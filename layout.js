@@ -9,7 +9,9 @@
     
     var SEARCH_HTML = `
     <style>
-        /* ═══ СТИЛИ ДЛЯ <dialog> ═══ */
+        /* Скрываем диалог, пока он не открыт */
+        dialog.search-modal:not([open]) { display: none; }
+        
         dialog.search-modal {
             position: fixed;
             inset: 0;
@@ -27,15 +29,15 @@
             margin: 0;
             overflow: visible;
         }
-        dialog.search-modal[open] { display: flex; }
+        
         dialog.search-modal::backdrop {
             background: rgba(6, 8, 14, 0.75);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
         }
+        
         .search-backdrop { position: absolute; inset: 0; z-index: -1; }
         
-        /* ═══ ОСТАЛЬНЫЕ СТИЛИ ═══ */
         .search-panel { position: relative; width: 100%; max-width: 640px; background: linear-gradient(145deg, rgba(20, 25, 34, 0.98), rgba(10, 13, 20, 0.98)); border: 1px solid #232a36; border-radius: 16px; padding: 1.75rem 1.5rem 1.5rem; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(190, 242, 100, 0.12); animation: searchSlideIn 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2); overflow: hidden; }
         .search-panel::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #bef264, transparent); }
         @keyframes searchSlideIn { from { opacity: 0; transform: translateY(-20px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
