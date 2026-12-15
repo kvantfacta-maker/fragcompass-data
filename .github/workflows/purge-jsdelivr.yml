@@ -1,26 +1,25 @@
 name: Purge jsDelivr cache
 
-on:
+"on":
   push:
     branches: [main]
     paths:
       - 'games-data.js'
       - 'news-data.js'
       - 'quiz-tags.js'
-      - 'search-index.js'
 
 jobs:
   purge:
     runs-on: ubuntu-latest
     steps:
       - name: Purge games-data.js
-        run: curl -fsS "https://purge.jsdelivr.net/gh/kvantfacta-maker/fragcompass-data@main/games-data.js" || true
+        run: curl -sL --retry 3 "https://purge.jsdelivr.net/gh/kvantfacta-maker/fragcompass-data@main/games-data.js"
+        continue-on-error: true
 
       - name: Purge news-data.js
-        run: curl -fsS "https://purge.jsdelivr.net/gh/kvantfacta-maker/fragcompass-data@main/news-data.js" || true
+        run: curl -sL --retry 3 "https://purge.jsdelivr.net/gh/kvantfacta-maker/fragcompass-data@main/news-data.js"
+        continue-on-error: true
 
       - name: Purge quiz-tags.js
-        run: curl -fsS "https://purge.jsdelivr.net/gh/kvantfacta-maker/fragcompass-data@main/quiz-tags.js" || true
-
-      - name: Purge search-index.js
-        run: curl -fsS "https://purge.jsdelivr.net/gh/kvantfacta-maker/fragcompass-data@main/search-index.js" || true
+        run: curl -sL --retry 3 "https://purge.jsdelivr.net/gh/kvantfacta-maker/fragcompass-data@main/quiz-tags.js"
+        continue-on-error: true
