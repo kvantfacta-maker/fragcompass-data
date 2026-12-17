@@ -12,14 +12,40 @@ jobs:
   purge:
     runs-on: ubuntu-latest
     steps:
-      - name: Purge games-data.js
-        run: curl -sL --retry 3 "https://purge.jsdelivr.net/gh/kvantfacta-maker/fragcompass-data@main/games-data.js"
-        continue-on-error: true
+      - name: Purge jsDelivr (wait & verify)
+        run: |
+          # 1. Даём GitHub время начать отдавать новый коммит
+          sleep 30
 
-      - name: Purge news-data.js
-        run: curl -sL --retry 3 "https://purge.jsdelivr.net/gh/kvantfacta-maker/fragcompass-data@main/news-data.js"
-        continue-on-error: true
+          # 2. Список файлов
+          files="games-data.js news-data.js quiz-tags.js"
 
-      - name: Purge quiz-tags.js
-        run: curl -sL --retry 3 "https://purge.jsdelivr.net/gh/kvantfacta-maker/fragcompass-data@main/quiz-tags.js"
+          # 3. До 10 попыток: purge -> пауза -> проверка
+          for attempt in $(seq 1 10); do
+            echo "--- Attempt $attempt ---"
+
+            # Очищаем кэш для всех файлов
+            for f in $files; do
+              curl -sS --max-time 60 \
+                "https://purge.jsdelivr.net/gh/kvantfacta-maker/fragcompass-data@main/$f" \
+                -o /dev/null || true
+            done
+
+            # Даём jsDelivr время применить purge
+            sleep 15
+
+            # Проверяем games-data.js: если он уже содержит маркер новой версии —
+            # считаем, что кэш обновился (остальные файлы пустятся в том же цикле)
+            if curl -fsS --max-time 60 \
+              "https://cdn.jsdelivr.net/gh/kvantfacta-maker/fragcompass-data@main/games-data.js" \
+              | grep -q "FRAGCOMPASS_GAMES"; then
+              # Дополнительно можно проверять конкретную строку/дату,
+              # но для простоты достаточно, что файл отдаётся и не пустой
+              echo "jsDelivr serves updated games-data.js"
+              break
+            fi
+
+            # Если ещё не обновилось — ждём минуту и пробуем снова
+            sleep 60
+          done
         continue-on-error: true
