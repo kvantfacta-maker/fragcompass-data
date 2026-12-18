@@ -1,4 +1,5 @@
 window.FRAGCOMPASS_QUIZ_TAGS = {
+  'farming-simulator-25': { time: ['endless'], session: ['short', 'medium', 'long'], focus: ['gameplay'], mood: ['cozy', 'fun'], difficulty: ['medium'], social: ['single', 'online', 'coop'], budget: ['medium'], platforms: ['PC', 'PS5', 'Xbox Series X/S', 'Mac'] },
   'russian-fishing-4': { time: ['endless'], session: ['short', 'medium', 'long'], focus: ['gameplay'], mood: ['cozy'], difficulty: ['hard'], social: ['single', 'online'], budget: ['cheap'], platforms: ['PC'] },
   'my-cat-cafe-simulator': { time: ['short', 'medium'], session: ['short', 'medium'], focus: ['gameplay'], mood: ['cozy', 'fun'], difficulty: ['easy'], social: ['single'], budget: ['cheap'], platforms: ['PC'] },
   'cronos-the-new-dawn': { time: ['medium', 'long'], session: ['medium'], focus: ['atmosphere', 'gameplay'], mood: ['dark'], difficulty: ['medium'], social: ['single'], budget: ['medium'], platforms: ['PC', 'PS5', 'Xbox Series X/S', 'Switch 2'] },
