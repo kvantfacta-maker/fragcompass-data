@@ -50,13 +50,3 @@ window.FRAGCOMPASS_GAMES = [
   { id: 'marvel-tokon', title: 'Marvel Tokon: Fighting Souls', genre: 'Файтинг', genres: ['Файтинг'], platforms: ['PC', 'PS5'], rating: 8.8, price: 2999, hours: 15, date: '2026-08-10', dateModified: '2026-09-25', url: '/review/marvel-tokon', img: 'https://static.tildacdn.com/tild6435-6631-4131-a230-366264303233/5d2cd1820b2e14735b67.png', description: 'Командный файтинг 4 на 4 от Arc System Works.', badge: 'НОВИНКА', year: 2026, status: 'Релиз', verdict: 'Фирменная анимация и сюжет.' },
   { id: 'crimson-desert', title: 'Crimson Desert', genre: 'Экшн-RPG', genres: ['Экшн-RPG', 'Открытый мир'], platforms: ['PC', 'PS5', 'Xbox Series X/S'], rating: 8.0, price: 3999, hours: 150, date: '2026-09-27', dateModified: '2026-10-05', url: '/review/crimson-desert', img: 'https://static.tildacdn.com/tild3232-3537-4138-b763-343661373933/images.jpg', description: 'Открытый мир от Pearl Abyss.', badge: null, year: 2026, status: 'Релиз', verdict: 'Масштаб впечатляет.' }
 ];
-// ─── Нормализация для JSON-LD VideoGame.offers ───────────────────────
-// Поля ниже можно переопределить на конкретной записи — нормализатор
-// уважает уже установленные значения. Например, для предзаказа:
-//   availability: 'https://schema.org/PreOrder'
-// Для F2P: price: 0 — оставляем как есть, offers.price будет "0".
-window.FRAGCOMPASS_GAMES.forEach(function (g) {
-  if (g.applicationCategory == null) g.applicationCategory = 'Game';
-  if (g.priceCurrency      == null) g.priceCurrency      = 'RUB';
-  if (g.availability       == null) g.availability       = 'https://schema.org/InStock';
-});
